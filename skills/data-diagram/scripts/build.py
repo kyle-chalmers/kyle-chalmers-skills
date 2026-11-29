@@ -11,6 +11,7 @@ injects it, and for --out wraps it in a page with fallback values for the host C
 import argparse
 import copy
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -130,7 +131,9 @@ def validate(spec):
     text(spec, "title", "spec")
     if text(spec, "as_of", "spec"):
         try:
-            datetime.date.fromisoformat(spec["as_of"])
+            # fromisoformat also takes week dates like 2026-W48-7 on Python 3.11+, so round-trip it.
+            if datetime.date.fromisoformat(spec["as_of"]).isoformat() != spec["as_of"]:
+                raise ValueError
         except ValueError:
             errs.append(f'spec: "as_of" must be a date as YYYY-MM-DD, got "{spec["as_of"]}".')
 
@@ -149,7 +152,7 @@ def validate(spec):
             keys[kid] = k
         if k.get("color") and k.get("color") not in COLORS:
             errs.append(f'{w}: "color" must be one of {", ".join(COLORS)}.')
-    seen = [k.get("color") for k in keys.values()]
+    seen = [k.get("color") for k in keys.values() if isinstance(k.get("color"), str)]
     for c in sorted({c for c in seen if seen.count(c) > 1 and c}):
         errs.append(f'keys: colour "{c}" is used by more than one key. Give each key its own colour.')
 
@@ -173,7 +176,11 @@ def validate(spec):
             if src == own:
                 errs.append(f'{rw}: the target cannot read "target".' if own == "target" else f'{rw}: the card reads itself.')
                 continue
-            if "on" in rd and not (isinstance(on, str) and on in keys):
+            if "on" in rd and not isinstance(on, str):
+                errs.append(f'{rw}: "on" must be one key id as text. For a join on several columns, '
+                            'declare one combined key, such as "order id and ship date".')
+                continue
+            if "on" in rd and on not in keys:
                 errs.append(f'{rw}: "on" is "{on}", which is not declared in "keys". '
                             'Leave "on" out when rows flow in without a key join.')
             if any(s == src and o == on for s, o, _ in out):
@@ -220,6 +227,9 @@ def validate(spec):
             errs.append('target: "reads" is missing or empty. List each card the target is built from, '
                         'as {"from": "<card id>", "on": "<key id>"}.')
         pending.append(("target", read_list(t, "target", "target")))
+        notes = t.get("notes", [])
+        if not (isinstance(notes, list) and all(isinstance(n, str) and n.strip() for n in notes)):
+            errs.append('target: "notes" must be a list of text lines, such as ["Rebuilt every night."].')
         cols = t.get("columns")
         if not isinstance(cols, list) or not cols:
             errs.append('target: "columns" must list each column as ["name", "a few words of meaning"].')
@@ -283,6 +293,8 @@ def render(spec):
     tpl = (SKILL_DIR / "template.html").read_text(encoding="utf-8")
     data = json.dumps(spec, ensure_ascii=False)
     data = data.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+    # Each diagram gets its own element ids, so two fragments can share one page.
+    tpl = tpl.replace("std-", "dd" + hashlib.sha1(data.encode()).hexdigest()[:8] + "-")
     return tpl.replace("__SPEC_JSON__", data)
 
 
@@ -356,6 +368,13 @@ def selftest():
     bad(lambda s: s.update(sources=[]), '"sources" is from the old three-column layout')
     bad(lambda s: tbl(s).update(uses=["x"]), '"uses" is from the old three-column layout')
     bad(lambda s: s["keys"][0].update({"from": first}), '"from" is from the old three-column layout')
+    bad(lambda s: tbl(s)["reads"][0].update(on=["account"]), '"on" must be one key id as text')
+    bad(lambda s: s["keys"][0].update(color=["teal"]), '"color" must be one of')
+    bad(lambda s: s["target"].update(notes="Rebuilt every night."), '"notes" must be a list')
+    ok(lambda s: s["target"].update(notes=["Rebuilt every night."]))
+    bad(lambda s: s.update(as_of="2026-W48-7"), 'must be a date as YYYY-MM-DD')
+    two = render(good) + render(dict(good, title="Second"))
+    assert len(set(re.findall(r'id="(dd[0-9a-f]{8})-spec"', two))) == 2, "two fragments must not share ids"
     print("selftest passed: SKILL.md example builds and every validator rule fires")
 
 
@@ -375,6 +394,8 @@ def main():
         spec = json.loads(Path(a.spec).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         sys.exit(f"Cannot read {a.spec}: {exc}")
+    if a.out and Path(a.out).exists() and Path(a.out).samefile(a.spec):
+        sys.exit(f"--out {a.out} is the spec itself; writing there would replace it. Choose another path.")
     errs = validate(spec)
     if errs:
         sys.exit(f"{a.spec} has {len(errs)} problem(s), nothing was built:\n- " + "\n- ".join(errs))
