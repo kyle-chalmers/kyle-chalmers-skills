@@ -201,6 +201,32 @@
         }
       ],
       "changes": []
+    },
+    {
+      "name": "data-diagram",
+      "category": "data-engineering",
+      "source_repository": "kyle-chalmers/kyle-chalmers-skills",
+      "source_commit": null,
+      "source_path": "skills/data-diagram",
+      "authored_here": true,
+      "files": [
+        {
+          "original_path": "skills/data-diagram/SKILL.md",
+          "destination_path": "skills/data-diagram/SKILL.md",
+          "original_blob_sha": "ee4436d7f259e48ac8392ab4e09be1e733d11001"
+        },
+        {
+          "original_path": "skills/data-diagram/template.html",
+          "destination_path": "skills/data-diagram/template.html",
+          "original_blob_sha": "32bfa5ffe6feeb86d91a71f10daea470dde5892a"
+        },
+        {
+          "original_path": "skills/data-diagram/scripts/build.py",
+          "destination_path": "skills/data-diagram/scripts/build.py",
+          "original_blob_sha": "8098d8e266e65f0cc3a4a86676e5cf6f98f1dbd8"
+        }
+      ],
+      "changes": []
     }
   ],
   "supporting_imports": [

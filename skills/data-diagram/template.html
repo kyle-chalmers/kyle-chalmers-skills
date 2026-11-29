@@ -1,0 +1,439 @@
+<style>
+#std-wrap{overflow-x:auto;overflow-y:hidden;padding:3px}
+#std-wrap,.lg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{#std-wrap{overflow:visible}.more,.all{display:none}}
+#std-map{position:relative;display:grid;align-items:start}
+#std-svg{position:absolute;left:0;top:0;pointer-events:none}
+#std-svg .net{transition:opacity .15s}
+#std-svg.dim .net{opacity:.12}
+#std-svg.dim .net.on{opacity:1}
+.sc{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sh{font-size:11px;line-height:16px;color:var(--text-muted)}
+.mc{display:block;box-sizing:border-box;margin:0;font-size:12px;line-height:1.4;color:var(--text-primary);background:var(--surface-1);border:0.5px solid var(--border-strong);border-radius:10px;min-width:0}
+.mc:hover{border-color:var(--text-secondary)}
+.mc.tg{background:var(--bg-accent);border-color:var(--border-accent);color:var(--text-accent)}
+.ms{display:block;position:relative;box-sizing:border-box;padding:7px 22px 7px 9px;list-style:none;cursor:pointer;border-radius:10px}
+.ms::-webkit-details-marker{display:none}
+.ms:focus-visible{outline:2px solid var(--border-accent);outline-offset:1px}
+.ms::after{content:"";position:absolute;right:10px;top:11px;width:5px;height:5px;border-right:1.5px solid var(--text-muted);border-bottom:1.5px solid var(--text-muted);transform:rotate(45deg)}
+.mc[open]>.ms::after{top:14px;transform:rotate(-135deg)}
+.ms .n{font-size:13px}
+.ms .bf{display:block;margin-top:3px;font-family:var(--font-mono);font-size:10px;line-height:1.35;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms .gr{display:block;margin-top:3px;font-size:11px}
+.ms .kc{display:block;line-height:0}
+.ms .kc .ch{font-size:10px;line-height:15px;padding:0 5px;margin:4px 3px 0 0;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.md{padding:7px 9px 9px;border-top:0.5px solid var(--border);line-height:1.5;overflow-wrap:anywhere;container-type:inline-size}
+.tg .md{border-top-color:var(--border-accent)}
+.md hr{border:0;border-top:0.5px solid var(--border-accent);margin:8px 0}
+.n{display:flex;justify-content:space-between;gap:6px;align-items:baseline;font-size:14px;font-weight:500}
+.q{font-size:11px;font-weight:400;color:var(--text-secondary);white-space:nowrap}
+.tg .q{color:inherit}
+.no{display:inline-block;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--border);color:var(--text-primary);font-size:10px;font-weight:500;line-height:16px;text-align:center;margin-right:6px;vertical-align:1px}
+.tg .no{background:none;color:inherit;box-shadow:inset 0 0 0 1px var(--border-accent)}
+.m{font-family:var(--font-mono);font-size:11px;line-height:1.35;overflow-wrap:anywhere;margin-top:2px}
+.m.r{color:var(--text-muted)}
+.ch{display:inline-block;font-size:11px;border-radius:6px;padding:0 6px;margin:5px 4px 3px 0}
+.k-purple{background:#EEEDFE;color:#3C3489}.k-teal{background:#E1F5EE;color:#085041}.k-coral{background:#FAECE7;color:#712B13}.k-pink{background:#FBEAF0;color:#72243E}.k-blue{background:#E6F1FB;color:#0C447C}.k-amber{background:#FAEEDA;color:#633806}
+.k-none{color:var(--text-secondary);box-shadow:inset 0 0 0 0.5px var(--border-strong)}
+.l{color:var(--text-muted)}
+.tg .l{color:inherit;opacity:.75}
+.cl{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px}
+.cl span:nth-child(odd){font-family:var(--font-mono);font-size:11px}
+@container (max-width:260px){.cl{grid-template-columns:1fr}.cl span:nth-child(even){padding-left:10px;margin-bottom:2px}}
+.tt{font-size:14px;font-weight:500;color:var(--text-primary);margin-bottom:6px}
+.tt span{font-size:12px;font-weight:400;color:var(--text-secondary);margin-left:8px}
+.bar{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.lg{flex:1;font-size:12px;color:var(--text-secondary)}
+.all{flex:none;font:inherit;font-size:11px;line-height:16px;color:var(--text-secondary);background:none;border:0.5px solid var(--border-strong);border-radius:6px;padding:2px 8px;cursor:pointer}
+.all:hover{color:var(--text-primary);border-color:var(--text-secondary)}
+.more{flex:none;font-size:11px;line-height:22px;color:var(--text-secondary)}
+.h{font-size:14px;font-weight:500;color:var(--text-primary);margin-top:16px;padding-top:12px;border-top:0.5px solid var(--border)}
+.x{font-size:12px;line-height:1.5;color:var(--text-primary);display:grid;grid-template-columns:20px 1fr;row-gap:7px;margin-top:6px}
+.x i{font-style:normal;color:var(--text-muted)}
+.x em{font-style:normal;color:var(--text-secondary);display:block}
+#std-wrap code,#std-below code,.lg code{font-family:var(--font-mono);font-size:11px;word-break:break-all}
+</style>
+<h2 class="sr-only" id="std-sr"></h2>
+<div class="tt" id="std-title"></div>
+<div class="bar"><div class="lg" id="std-legend"></div><span class="more" id="std-more" hidden></span><button type="button" class="all" id="std-all">Expand all</button></div>
+<div id="std-wrap"><div id="std-map"></div></div>
+<div id="std-below"></div>
+<script type="application/json" id="std-spec">__SPEC_JSON__</script>
+<script>
+(function () {
+  var S = JSON.parse(document.getElementById('std-spec').textContent);
+  var T0 = S.target, short = T0.short || 'target', keys = S.keys || [], K = {};
+  keys.forEach(function (k) { K[k.id] = k; });
+  var RAIL = {purple: '#7F77DD', teal: '#1D9E75', coral: '#D85A30', pink: '#D4537E', blue: '#378ADD', amber: '#BA7517'};
+  var NO_KEY = 'var(--text-secondary)';
+  // Sizes in px: narrowest map column (wide enough to read an open card, and the same open or
+  // closed so nothing reflows when a card opens), room for the stubs at each side of a gutter,
+  // space between the vertical lines in a gutter, gap between a lane and the cards above it,
+  // space between lanes, least space between two terminals on one side of a card header.
+  var COL_MIN = 200, PAD = 20, SP = 12, LANE_GAP = 22, LANE_SP = 12, TERM_GAP = 17;
+
+  function e(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function r(t) { return e(t).replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  // Long stored names may wrap after a dot or slash rather than in the middle of a word.
+  function wbr(s) { return e(s).replace(/([./])/g, '$1<wbr>'); }
+  function obj(c) { return (c.non_database ? e(c.non_database) + ': ' : '') + wbr(c.object); }
+  function shortName(s, nonDb) { var p = String(s).split(nonDb ? '/' : '.'); return p[p.length - 1] || String(s); }
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+
+  /* Cards and build steps. A card with no reads is step 1; any other card sits one step after
+     the latest card it reads. Cards keep spec order within a step, the target last. */
+  var cards = S.tables.map(function (t) { return {id: t.id, d: t}; });
+  cards.push({id: 'target', d: T0, target: true});
+  var byId = {};
+  cards.forEach(function (c) { byId[c.id] = c; c.reads = c.d.reads || []; });
+  function stepOf(c) {
+    if (!c.step) {
+      c.step = 1;
+      c.reads.forEach(function (rd) { c.step = Math.max(c.step, stepOf(byId[rd.from]) + 1); });
+    }
+    return c.step;
+  }
+  cards.forEach(stepOf);
+  var cols = [];
+  cards.forEach(function (c) {
+    while (cols.length < c.step) cols.push([]);
+    cols[c.step - 1].push(c);
+  });
+  var no = 0;
+  cols.forEach(function (col) { col.forEach(function (c) { c.no = ++no; }); });
+
+  /* Nets. Every read is an edge from the card read to the reader. Edges are grouped by
+     (source, key) and by (reader, key); an edge joins the larger of its two groups, the source
+     group on a tie. Each net is drawn as one tree. */
+  var edges = [], size = {};
+  cards.forEach(function (c) {
+    c.reads.forEach(function (rd) {
+      var k = rd.on || '', ed = {from: rd.from, to: c.id, key: k, out: 'o|' + rd.from + '|' + k, into: 'i|' + c.id + '|' + k};
+      edges.push(ed);
+      size[ed.out] = (size[ed.out] || 0) + 1;
+      size[ed.into] = (size[ed.into] || 0) + 1;
+    });
+  });
+  var nets = [], netOf = {};
+  edges.forEach(function (ed) {
+    var g = size[ed.out] >= size[ed.into] ? ed.out : ed.into, n = netOf[g];
+    if (!n) n = netOf[g] = nets[nets.length] = {i: nets.length, key: ed.key, src: [], dst: []};
+    if (n.src.indexOf(ed.from) < 0) n.src.push(ed.from);
+    if (n.dst.indexOf(ed.to) < 0) n.dst.push(ed.to);
+  });
+
+  // Gutter g sits right of column g. A card read leaves through the gutter on its right; a
+  // reader is entered through the gutter on its left.
+  function outGutter(id) { return byId[id].step - 1; }
+  function inGutter(id) { return byId[id].step - 2; }
+  var gutters = cols.slice(1).map(function () { return []; });
+  nets.forEach(function (n) {
+    n.color = n.key ? RAIL[K[n.key].color] : NO_KEY;
+    n.width = n.key ? 2 : 2.5;
+    n.gutters = [];
+    n.src.map(outGutter).concat(n.dst.map(inGutter)).forEach(function (g) {
+      if (n.gutters.indexOf(g) < 0) { n.gutters.push(g); gutters[g].push(n); }
+    });
+    n.lane = n.gutters.length > 1;
+    n.span = Math.max.apply(null, n.gutters) - Math.min.apply(null, n.gutters);
+  });
+  // One lane per net that touches more than one gutter. A lane runs just under the columns it
+  // passes, not under the whole map, so the line comes back up to its reader soon after.
+  // Shorter lanes are placed first and sit higher.
+  var lanes = nets.filter(function (n) { return n.lane; });
+  lanes.sort(function (a, b) { return a.span - b.span || a.i - b.i; });
+  // A card header is tall enough to keep its terminals on one side at least TERM_GAP apart.
+  cards.forEach(function (c) {
+    var outs = nets.filter(function (n) { return n.src.indexOf(c.id) >= 0; }).length;
+    var ins = nets.filter(function (n) { return n.dst.indexOf(c.id) >= 0; }).length;
+    c.minH = (Math.max(outs, ins) + 1) * TERM_GAP;
+  });
+
+  /* Text parts. A map card is a <details>: the summary is the always visible header that
+     the lines attach to, and the body opens below it in place. */
+  function num(c) { return '<span class="no">' + c.no + '</span>'; }
+  function head(c) {
+    return '<span class="n"><span>' + num(c) + r(c.d.name) + '</span>' + (c.d.count ? '<span class="q">' + e(c.d.count) + '</span>' : '') + '</span>';
+  }
+  function raws(c) { return [].concat(c.d.raw || []); }
+  function readChips(c) {
+    return c.reads.map(function (rd) {
+      var k = rd.on ? K[rd.on] : null;
+      return '<span class="ch ' + (k ? 'k-' + k.color : 'k-none') + '">' + r(byId[rd.from].d.name) + ' · ' + e(k ? k.label : 'rows') + '</span>';
+    }).join('');
+  }
+  // The short form for a closed card: one chip per join key, with how many reads use it. A
+  // starting card reads nothing, so it shows the keys other cards read it on, without counts.
+  function keyChips(c) {
+    var order = [], count = {}, gives = !c.reads.length;
+    function add(k) {
+      if (!(k in count)) { count[k] = 0; order.push(k); }
+      count[k] += gives ? 0 : 1;
+    }
+    if (gives) cards.forEach(function (d) { d.reads.forEach(function (rd) { if (rd.from === c.id) add(rd.on || ''); }); });
+    else c.reads.forEach(function (rd) { add(rd.on || ''); });
+    return order.map(function (k) {
+      var key = K[k];
+      // The arrow sits on the side the data moves: in from the left, out to the right.
+      var text = e(key ? key.label : 'rows') + (count[k] > 1 ? ' ×' + count[k] : '');
+      return '<span class="ch ' + (key ? 'k-' + key.color : 'k-none') + '" title="' + (gives ? 'Other cards read this on ' : 'Reads on ') + e(key ? key.label : 'rows, no key') + '">' +
+        (gives ? text + ' →' : '→ ' + text) + '</span>';
+    }).join('');
+  }
+  function body(c) {
+    var d = c.d, raw = raws(c), h = '<div class="m">' + obj(d) + '</div>';
+    if (raw.length) h += '<div class="m r">Built from ' + raw.map(wbr).join(' + ') + '</div>';
+    if (c.target) {
+      // The grain already shows in the header, so the body goes on to the columns.
+      h += '<div>' + readChips(c) + '</div>' + (d.note ? '<div class="l">' + r(d.note) + '</div>' : '');
+      h += '<hr>Columns<div class="cl">' + d.columns.map(function (col) { return '<span>' + e(col[0]) + '</span><span>' + r(col[1]) + '</span>'; }).join('') + '</div>';
+      (d.notes || []).forEach(function (n) { h += '<hr>' + r(n); });
+      return h;
+    }
+    if (d.note) h += '<div class="l">' + r(d.note) + '</div>';
+    if (c.reads.length) h += '<div>' + readChips(c) + '</div>';
+    return h + '<div><span class="l">Selected</span> ' + r(d.selected) + '</div><div><span class="l">Filter</span> ' + r(d.filter) +
+      '</div><div><span class="l">Transform</span> ' + r(d.transform) + '</div>';
+  }
+  function mapCard(c) {
+    var h = '<details class="mc' + (c.target ? ' tg' : '') + '" data-id="' + c.id + '"><summary class="ms" style="min-height:' + c.minH + 'px">' + head(c);
+    if (c.target && T0.grain) h += '<span class="gr">' + r(T0.grain) + '</span>';
+    var raw = raws(c);
+    if (raw.length) {
+      h += '<span class="bf" title="' + e(raw.join(', ')) + '">Built from ' +
+        raw.map(function (s) { return e(shortName(s, c.d.non_database)); }).join(', ') + '</span>';
+    }
+    var chips = keyChips(c);
+    if (chips) h += '<span class="kc">' + chips + '</span>';
+    return h + '</summary><div class="md">' + body(c) + '</div></details>';
+  }
+  function list(a, mark) {
+    return a.map(function (x, i) {
+      var o = x.objects.map(function (s) { return '<code>' + (x.non_database ? e(x.non_database) + ': ' : '') + e(s) + '</code>'; });
+      var os = o.length > 1 ? o.slice(0, -1).join(', ') + ' and ' + o[o.length - 1] : o[0];
+      return '<i>' + mark(i) + '</i><span>' + r(x.name) + '<em>' + os + '.' + (x.note ? ' ' + r(x.note) : '') + (x.reason ? ' Reason: ' + r(x.reason) : '') + '</em></span>';
+    }).join('');
+  }
+
+  /* Page parts above and below the map */
+  document.getElementById('std-sr').textContent = 'Build order diagram of ' + S.title + ': ' + (cards.length - 1) + ' tables in ' + cols.length +
+    ' steps from left to right, ending at ' + T0.name + '. Lines join each table to the tables that read it, coloured by join key. ' +
+    'Each table is a card that opens in place to show its full detail; the Expand all button opens every card. The excluded sources follow the map.';
+  document.getElementById('std-title').innerHTML = r(S.title) + '<span>as of ' + e(S.as_of) + '</span>';
+  var keyless = edges.some(function (ed) { return !ed.key; });
+  document.getElementById('std-legend').innerHTML = (keys.length || keyless ? 'Join keys: ' +
+    keys.map(function (k) { return '<span class="ch k-' + k.color + '">' + e(k.label) + '</span>'; }).join('') +
+    (keyless ? '<span class="ch k-none">no key, rows flow in</span>' : '') + ' ' : '') + (S.note ? r(S.note) : '');
+  var b = '<div class="h">Exclusions: whole sources left out</div><div class="x">' + (typeof S.exclusions === 'string' ? '<i></i><span>None considered.</span>' : list(S.exclusions, function (i) { return i + 1; })) + '</div>';
+  if (S.candidates && S.candidates.length) b += '<div class="h">Found, not yet in the ' + e(short) + '</div><div class="x">' + list(S.candidates, function (i) { return String.fromCharCode(97 + i); }) + '</div>';
+  document.getElementById('std-below').innerHTML = b;
+
+  /* The map: columns and gutters as one grid. Gutter width follows its number of vertical
+     lines; spare width is shared by the columns; the wrapper scrolls when the page is narrow. */
+  var gw = gutters.map(function (g) { return 2 * PAD + Math.max(0, g.length - 1) * SP; });
+  var map = document.getElementById('std-map');
+  map.innerHTML = cols.map(function (col, i) {
+    return '<div class="sc" style="grid-column:' + (2 * i + 1) + '"><div class="sh">Step ' + (i + 1) + '</div>' + col.map(mapCard).join('') + '</div>';
+  }).join('') + '<svg id="std-svg" aria-hidden="true"></svg>';
+  var svg = document.getElementById('std-svg'), cardEls = map.querySelectorAll('.mc');
+  cards.forEach(function (c) { c.el = map.querySelector('.mc[data-id="' + c.id + '"]'); });
+  map.style.gridTemplateColumns = cols.map(function (_, i) { return 'minmax(' + COL_MIN + 'px,1fr)' + (i < gw.length ? ' ' + gw[i] + 'px' : ''); }).join(' ');
+  map.style.minWidth = (cols.length * COL_MIN + sum(gw)) + 'px';
+
+  // The colour behind the map, used to cut a small gap where one net crosses another.
+  function backdrop() {
+    for (var el = map; el && el.nodeType === 1; el = el.parentElement) {
+      var c = getComputedStyle(el).backgroundColor;
+      if (c && c !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(c)) return c;
+    }
+    return '';
+  }
+  function min(a) { return Math.min.apply(null, a); }
+  function max(a) { return Math.max.apply(null, a); }
+
+  var lit = null;
+  // Says so when the map is wider than the page, since overlay scrollbars stay hidden until used.
+  var wrap = document.getElementById('std-wrap'), more = document.getElementById('std-more');
+  function draw() {
+    var R = map.getBoundingClientRect();
+    if (!R.width) return;
+    // Each column is centred against the tallest column, measured while every card is closed
+    // and then held while any card is open, so opening a card grows its own column downward
+    // and leaves the other columns where they are.
+    if (![].some.call(cardEls, function (d) { return d.open; })) {
+      var gap = parseFloat(getComputedStyle(map.querySelector('.sc')).rowGap) || 0;
+      var closedH = cols.map(function (col) {
+        return sum(col.map(function (c) { return c.el.getBoundingClientRect().height; })) + (col.length - 1) * gap;
+      });
+      cols.forEach(function (col, i) { col[0].el.style.marginTop = ((max(closedH) - closedH[i]) / 2) + 'px'; });
+      R = map.getBoundingClientRect();
+    }
+    more.hidden = wrap.scrollWidth <= wrap.clientWidth + 1;
+    more.textContent = 'Scroll sideways for all ' + cols.length + ' steps →';
+    // Lines attach to the card's sides, but only along its header, so an open card does not
+    // drag its lines down.
+    var box = {}, colBot = cols.map(function () { return 0; });
+    cards.forEach(function (c) {
+      var b = c.el.getBoundingClientRect(), s = c.el.firstElementChild.getBoundingClientRect();
+      box[c.id] = {l: b.left - R.left, r: b.right - R.left, t: s.top - R.top, b: s.bottom - R.top};
+      colBot[c.step - 1] = Math.max(colBot[c.step - 1], b.bottom - R.top);
+    });
+    // Lane heights: just under the lowest card, open or not, in the columns the lane passes
+    // (those right of its first gutter, up to its last). A lane that would sit on top of an
+    // earlier one over the same columns moves down a step.
+    var laid = [], need = max(colBot);
+    lanes.forEach(function (n) {
+      var a = min(n.gutters), z = max(n.gutters), y = max(colBot.slice(a + 1, z + 1)) + LANE_GAP;
+      for (var k = 0; k < laid.length; k++) {
+        var o = laid[k];
+        if (o.a <= z && a <= o.z && Math.abs(o.y - y) < LANE_SP) { y = o.y + LANE_SP; k = -1; }
+      }
+      laid.push({a: a, z: z, y: y});
+      n.ly = y;
+      need = Math.max(need, y + 10);
+    });
+    map.style.paddingBottom = Math.max(0, need - max(colBot)) + 'px';
+    R = map.getBoundingClientRect();
+    var colEdge = [].map.call(map.querySelectorAll('.sc'), function (el) {
+      var b = el.getBoundingClientRect();
+      return {l: b.left - R.left, r: b.right - R.left};
+    });
+    function mid(id) { return (box[id].t + box[id].b) / 2; }
+
+    // Terminals: each side of a card header is shared evenly by its nets, one place per net.
+    // Nets running down to a lane take the lowest places; the rest follow the height of the
+    // cards at their other end.
+    var ty = {};
+    cards.forEach(function (c) {
+      [['>', 'src', 'dst'], ['<', 'dst', 'src']].forEach(function (side) {
+        var on = nets.filter(function (n) { return n[side[1]].indexOf(c.id) >= 0; });
+        function far(n) { return n.lane ? 1e6 + n.ly : sum(n[side[2]].map(mid)) / n[side[2]].length; }
+        on.sort(function (a, b) { return far(a) - far(b) || a.i - b.i; });
+        var b = box[c.id];
+        on.forEach(function (n, k) { ty[n.i + side[0] + c.id] = b.t + (b.b - b.t) * (k + 1) / (on.length + 1); });
+      });
+    });
+
+    // Vertical line x in each gutter: nets leaving the left column first, nets entering the
+    // right column last, so stubs stay short and cross fewer lines.
+    var tx = {};
+    gutters.forEach(function (inG, g) {
+      var info = inG.map(function (n) {
+        var ys = [], leave = false, enter = false;
+        n.src.forEach(function (id) { if (outGutter(id) === g) { leave = true; ys.push(ty[n.i + '>' + id]); } });
+        n.dst.forEach(function (id) { if (inGutter(id) === g) { enter = true; ys.push(ty[n.i + '<' + id]); } });
+        return {n: n, kind: leave && !enter ? 0 : leave ? 1 : 2, top: min(ys)};
+      });
+      info.sort(function (a, b) { return a.kind - b.kind || (a.kind === 0 ? b.top - a.top : a.top - b.top); });
+      var c = (colEdge[g].r + colEdge[g + 1].l) / 2;
+      info.forEach(function (o, k) { tx[o.n.i + '@' + g] = c + (k - (info.length - 1) / 2) * SP; });
+    });
+
+    // shortcut: a stub that would overlap another net's stub at the same height drops 6px and
+    // stays on its card; several clashes on one short header would push it off, then give
+    // such headers more height instead.
+    var placed = [];
+    function stub(x1, x2, y, n) {
+      var a = Math.min(x1, x2), z = Math.max(x1, x2);
+      for (var k = 0; k < placed.length; k++) {
+        var s = placed[k];
+        if (s.n !== n && Math.abs(s.y - y) < 4 && a < s.z && z > s.a) { y += 6; k = -1; }
+      }
+      placed.push({n: n, y: y, a: a, z: z});
+      return y;
+    }
+
+    var halo = backdrop(), out = '';
+    nets.forEach(function (n) {
+      var d = '', heads = '', dots = [], xs = [], ly = n.lane ? n.ly : 0;
+      n.gutters.forEach(function (g) {
+        var x = tx[n.i + '@' + g], ys = [];
+        n.src.forEach(function (id) {
+          if (outGutter(id) !== g) return;
+          var from = box[id].r + 1, y = stub(from, x, ty[n.i + '>' + id], n);
+          d += 'M' + from + ' ' + y + 'H' + x;
+          ys.push(y);
+        });
+        n.dst.forEach(function (id) {
+          if (inGutter(id) !== g) return;
+          var tip = box[id].l - 1, y = stub(x, tip, ty[n.i + '<' + id], n);
+          d += 'M' + x + ' ' + y + 'H' + tip;
+          heads += 'M' + (tip - 7) + ' ' + (y - 4.5) + 'L' + tip + ' ' + y + 'L' + (tip - 7) + ' ' + (y + 4.5);
+          ys.push(y);
+        });
+        // A lane can sit above a card lower down in this gutter's column, so the line reaches both.
+        var top = min(ys), bot = n.lane ? Math.max(ly, max(ys)) : max(ys);
+        if (bot > top) d += 'M' + x + ' ' + top + 'V' + bot;
+        ys.forEach(function (y) { if (y > top + 1 && y < bot - 1) dots.push([x, y]); });
+        if (n.lane && ly > top + 1 && ly < bot - 1) dots.push([x, ly]);
+        xs.push(x);
+      });
+      if (n.lane) {
+        var a = min(xs), z = max(xs);
+        d += 'M' + a + ' ' + ly + 'H' + z;
+        xs.forEach(function (x) { if (x > a + 1 && x < z - 1) dots.push([x, ly]); });
+      }
+      var line = ' fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="' + n.width + '" style="stroke:' + n.color + '"/>';
+      out += '<g class="net" data-cards=" ' + n.src.concat(n.dst).join(' ') + ' ">' +
+        (halo ? '<path d="' + d + '" fill="none" stroke-width="' + (n.width + 4) + '" style="stroke:' + halo + '"/>' : '') +
+        '<path d="' + d + heads + '"' + line +
+        dots.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (n.width + 1) + '" style="fill:' + n.color + '"/>'; }).join('') + '</g>';
+    });
+    svg.setAttribute('width', R.width);
+    svg.setAttribute('height', R.height);
+    svg.innerHTML = out;
+    light(lit);
+  }
+
+  // Hovering or focusing a map card fades every line that does not touch it.
+  function light(id) {
+    lit = id;
+    svg.classList.toggle('dim', !!id);
+    [].forEach.call(svg.querySelectorAll('.net'), function (g) {
+      var on = !!id && g.getAttribute('data-cards').indexOf(' ' + id + ' ') >= 0;
+      g.classList.toggle('on', on);
+      if (on) svg.appendChild(g);
+    });
+  }
+  function cardId(ev) {
+    var b = ev.target.closest && ev.target.closest('.mc');
+    return b ? b.getAttribute('data-id') : null;
+  }
+  map.addEventListener('mouseover', function (ev) { light(cardId(ev)); });
+  map.addEventListener('mouseleave', function () { light(null); });
+  map.addEventListener('focusin', function (ev) { light(cardId(ev)); });
+  map.addEventListener('focusout', function () { light(null); });
+
+  // Opening or closing a card redraws the lines and keeps the Expand all label true.
+  // The toggle event does not bubble, so it is caught on the way down.
+  var allBtn = document.getElementById('std-all');
+  function allOpen() { return [].every.call(cardEls, function (d) { return d.open; }); }
+  map.addEventListener('toggle', function () {
+    allBtn.textContent = allOpen() ? 'Collapse all' : 'Expand all';
+    draw();
+  }, true);
+  allBtn.addEventListener('click', function () {
+    var open = !allOpen();
+    [].forEach.call(cardEls, function (d) { d.open = open; });
+  });
+
+  // Printing: one page sized to the whole diagram, so a map wider than the paper is not cut off.
+  var pageSize = document.createElement('style');
+  window.addEventListener('beforeprint', function () {
+    var w = Math.max(document.documentElement.scrollWidth, map.scrollWidth + 2 * (wrap.getBoundingClientRect().left + window.scrollX));
+    pageSize.textContent = '@page{size:' + Math.ceil(w) + 'px ' + Math.ceil(document.documentElement.scrollHeight + 40) + 'px;margin:0}';
+    document.head.appendChild(pageSize);
+  });
+  window.addEventListener('afterprint', function () { pageSize.remove(); });
+
+  draw();
+  window.addEventListener('resize', draw);
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(map);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', draw);
+  }
+  setTimeout(draw, 400);
+})();
+</script>
