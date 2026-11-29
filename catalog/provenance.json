@@ -218,12 +218,12 @@
         {
           "original_path": "skills/data-diagram/template.html",
           "destination_path": "skills/data-diagram/template.html",
-          "original_blob_sha": "32bfa5ffe6feeb86d91a71f10daea470dde5892a"
+          "original_blob_sha": "e8482c4a360c8d7e651a23628377828a8ad78098"
         },
         {
           "original_path": "skills/data-diagram/scripts/build.py",
           "destination_path": "skills/data-diagram/scripts/build.py",
-          "original_blob_sha": "8098d8e266e65f0cc3a4a86676e5cf6f98f1dbd8"
+          "original_blob_sha": "d0e39366188de60a5574bb11fc70c0eec53aa8db"
         }
       ],
       "changes": []

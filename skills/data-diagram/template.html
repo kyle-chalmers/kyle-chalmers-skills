@@ -362,7 +362,7 @@
           ys.push(y);
         });
         // A lane can sit above a card lower down in this gutter's column, so the line reaches both.
-        var top = min(ys), bot = n.lane ? Math.max(ly, max(ys)) : max(ys);
+        var top = n.lane ? Math.min(ly, min(ys)) : min(ys), bot = n.lane ? Math.max(ly, max(ys)) : max(ys);
         if (bot > top) d += 'M' + x + ' ' + top + 'V' + bot;
         ys.forEach(function (y) { if (y > top + 1 && y < bot - 1) dots.push([x, y]); });
         if (n.lane && ly > top + 1 && ly < bot - 1) dots.push([x, ly]);
