@@ -16,7 +16,7 @@ Pick the task you want help with. Each skill is a folder containing `SKILL.md` a
 | Coding workflows | [Message Claude](skills/message-claude/) | From Codex, message a running Claude Code session on the same machine and read its reply. Pairs with Message Codex. |
 | Workflow design | [Skill Chain](skills/skill-chain/) | Design a repeatable workflow and scaffold the skills for its steps. |
 | Meetings | [Meeting to Tickets](skills/meeting-to-tickets/) | Draft scoped tickets from a transcript using an editable template. |
-| Data engineering | [Data Diagram](skills/data-diagram/) | Turn a short JSON spec into an interactive diagram of how a table is built from its sources, in build order. |
+| Data engineering | [Data Pipeline Diagram](skills/data-pipeline-diagram/) | Turn a short JSON spec into an interactive diagram of how a table is built from its sources, in build order. |
 | Analytics | [Metric View Dashboard](skills/metric-view-dashboard/) | Build a live Claude Dashboard on a Databricks metric view and prove its numbers. |
 
 The folders stay directly under `skills/` so agents can discover them consistently. Categories are browsing metadata in [the catalog](catalog/skills.json). Each skill keeps one maintained source.

@@ -65,8 +65,8 @@
       "description": "From Codex, message a running local Claude Code session and read its reply."
     },
     {
-      "name": "data-diagram",
-      "path": "skills/data-diagram",
+      "name": "data-pipeline-diagram",
+      "path": "skills/data-pipeline-diagram",
       "category": "data-engineering",
       "description": "Draw how a table is built from its sources, left to right in build order."
     }

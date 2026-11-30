@@ -203,27 +203,27 @@
       "changes": []
     },
     {
-      "name": "data-diagram",
+      "name": "data-pipeline-diagram",
       "category": "data-engineering",
       "source_repository": "kyle-chalmers/kyle-chalmers-skills",
       "source_commit": null,
-      "source_path": "skills/data-diagram",
+      "source_path": "skills/data-pipeline-diagram",
       "authored_here": true,
       "files": [
         {
-          "original_path": "skills/data-diagram/SKILL.md",
-          "destination_path": "skills/data-diagram/SKILL.md",
-          "original_blob_sha": "ee4436d7f259e48ac8392ab4e09be1e733d11001"
+          "original_path": "skills/data-pipeline-diagram/SKILL.md",
+          "destination_path": "skills/data-pipeline-diagram/SKILL.md",
+          "original_blob_sha": "b10b2f651f6da9b337d11b99c6726e53eb3ca658"
         },
         {
-          "original_path": "skills/data-diagram/template.html",
-          "destination_path": "skills/data-diagram/template.html",
+          "original_path": "skills/data-pipeline-diagram/template.html",
+          "destination_path": "skills/data-pipeline-diagram/template.html",
           "original_blob_sha": "e8482c4a360c8d7e651a23628377828a8ad78098"
         },
         {
-          "original_path": "skills/data-diagram/scripts/build.py",
-          "destination_path": "skills/data-diagram/scripts/build.py",
-          "original_blob_sha": "d0e39366188de60a5574bb11fc70c0eec53aa8db"
+          "original_path": "skills/data-pipeline-diagram/scripts/build.py",
+          "destination_path": "skills/data-pipeline-diagram/scripts/build.py",
+          "original_blob_sha": "f4a91537a3d2868344b209dc3ef145410660ac69"
         }
       ],
       "changes": []

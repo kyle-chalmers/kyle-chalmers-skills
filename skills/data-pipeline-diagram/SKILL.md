@@ -1,13 +1,13 @@
 ---
-name: data-diagram
+name: data-pipeline-diagram
 description: >-
   Use when someone wants a picture of how a table, view, model or dataset is built from its
-  sources, or says "data diagram", "source to target diagram", "diagram this pipeline",
+  sources, or says "data pipeline diagram", "data diagram", "source to target diagram", "diagram this pipeline",
   "draw the sources and the target", "lineage diagram", "show me where this table comes from",
   "map the joins", "build order", or "left to right diagram".
 ---
 
-# Data Diagram
+# Data Pipeline Diagram
 
 Turn a short JSON spec into a diagram of how a table is built, read left to right in build
 order, with one fixed layout, so every pipeline reads the same way and is easy to explain to
