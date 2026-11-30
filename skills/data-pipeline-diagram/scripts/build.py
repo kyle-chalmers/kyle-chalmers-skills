@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a left to right, build order data diagram from a JSON spec. Standard library only.
+"""Build a left to right, build order data pipeline diagram from a JSON spec. Standard library only.
 
   python3 scripts/build.py spec.json --out diagram.html   standalone page, light and dark
   python3 scripts/build.py spec.json --fragment           fragment for an inline widget tool
@@ -379,7 +379,7 @@ def selftest():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Build a build order data diagram from a JSON spec.")
+    ap = argparse.ArgumentParser(description="Build a build order data pipeline diagram from a JSON spec.")
     ap.add_argument("spec", nargs="?", help="path to the JSON spec")
     ap.add_argument("--out", help="write a standalone HTML page here")
     ap.add_argument("--fragment", action="store_true", help="print the inline widget fragment to stdout")
